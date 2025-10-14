@@ -83,28 +83,144 @@
 }
 
 /* ============================Main================================*/
-.main {
-  padding: 120px 20px;
-  background-color: #fff;
-  font-family: 'Inter', sans-serif;
+/* ===== Сброс стилей ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ===== Герой-секция ===== */
+.main__hero {
+  position: relative;
+  width: 100vw;       /* полная ширина окна */
+  height: 100vh;      /* полная высота окна */
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   text-align: center;
 }
 
-.main__container {
-  max-width: 844px;
-  margin: 0 auto;
+/* Фоновая картинка */
+.main__picture {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;      /* растягивает картинку без искажения */
+  object-position: center;
+  z-index: 1;
 }
 
-/*Title*/
+/* Тёмный фильтр */
+.main__overlay {
+  position: absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.4);
+  z-index: 2;
+}
+
+/* Контейнер карточек */
+.braiwave-style {
+  position: relative;
+  z-index: 3;             /* поверх картинки и оверлея */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  padding: 80px 20px;     /* отступы для карточек */
+}
+
+/* Карточки */
+.braiwave-card {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  width: 300px;
+  padding: 40px 30px;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+}
+
+.braiwave-card:hover {
+  background: rgba(255,255,255,0.2);
+  transform: translateY(-6px);
+}
+
+/* Текст */
+.braiwave-card h2 {
+  font-size: 26px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.braiwave-card p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Кнопка */
+.btn {
+  background: #0070ba;
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  padding: 12px 28px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background: #004c8c;
+}
+
+/* ===== Адаптивность ===== */
+@media (max-width: 768px) {
+  .braiwave-style {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .braiwave-card {
+    width: 90%;
+  }
+}
+/* Контейнер Hero */
+main {
+  display: flex;
+  flex-direction: column; /* Вертикальный порядок */
+  align-items: center;    /* Центрирование по горизонтали */
+  justify-content: center;
+  padding: 60px 20px;
+  gap: 30px;              /* Расстояние между элементами */
+  text-align: center;
+}
+
+/* Заголовок */
 .main__title {
+  font-size: 2.5rem;
   font-weight: 700;
-  font-size: 36px;
+  margin: 0;
   line-height: 1.2;
   color: #0f2137;
-  margin-bottom: 20px;
 }
 
-/*Subtitle*/
+/* Подзаголовок */
 .main__subtitle {
   font-weight: 400;
   font-size: 18px;
@@ -114,7 +230,20 @@
   margin: 0 auto 40px auto;
 }
 
-/*Button*/
+/* Кнопки */
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 30px; /* Отступ сверху от картинки */
+}
+
+@media (min-width: 576px) {
+  .button-group {
+    flex-direction: row;
+  }
+}
+
 .btn {
   display: inline-block;
   padding: 12px 28px;
@@ -129,15 +258,13 @@
 .btn--primary {
   background-color: #4f46e5;
   color: #fff;
-  margin-right: 15px;
 }
 
 .btn--primary:hover {
   background-color: #4338ca;
 }
 
-/*Learn more*/
-.link {
+.link--secondary {
   font-weight: 600;
   font-size: 16px;
   text-decoration: none;
@@ -149,15 +276,16 @@
   text-decoration: underline;
 }
 
-/*image session*/
+/* Изображение */
 .main__image {
-  margin-top: 50px;
   width: 100%;
   max-width: 844px;
   height: auto;
   border-radius: 12px;
   box-shadow: 0 10px 40px rgba(0,0,0,0.1);
 }
+
+
 /* ============================features================================*/
 .features {
   padding: 80px 20px;
@@ -703,15 +831,6 @@
   font-size: 16px;
   color: #cbd5e1;
   margin-top: 40px;
-}
-
-/*link Contact our support now */
-.faq__footer-link {
-  color: #22c55e;
-  text-decoration: none;
-  font-weight: 500;
-  margin-left: 4px;
-  transition: color 0.3s ease;
 }
 
 .faq__footer-link:hover {
